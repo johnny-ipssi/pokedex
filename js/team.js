@@ -300,5 +300,34 @@ function createEmptySlot() {
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
-  // TODO Bonus ★★★ Indices : page de l'étape 3, section « renderSummary ».
+  const container = document.querySelector('#team-summary');
+  if (members.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'summary-empty';
+    empty.textContent = 'Ajoutez des Pokémon depuis leur fiche : le résumé apparaîtra ici.';
+    container.replaceChildren(empty);
+    return;
+  }
+
+  // Les types couverts, sans doublon : une Map garde la première occurrence de chaque type.
+  const coveredTypes = new Map(members.flatMap((pokemon) => pokemon.types).map((type) => [type.key, type]));
+  const list = document.createElement('ul');
+  list.className = 'summary-types';
+  for (const type of coveredTypes.values()) {
+    const pill = document.createElement('li');
+    pill.className = 'type-pill';
+    pill.dataset.type = type.key;
+    pill.textContent = type.label;
+    list.append(pill);
+  }
+
+  const totals = members.map((pokemon) => pokemon.stats.reduce((sum, stat) => sum + stat.value, 0));
+  const average = Math.round(totals.reduce((sum, total) => sum + total, 0) / totals.length);
+  const line = document.createElement('p');
+  line.className = 'summary-empty';
+  const value = document.createElement('strong');
+  value.textContent = average;
+  line.append('Moyenne du total des statistiques : ', value);
+
+  container.replaceChildren(list, line);
 }
