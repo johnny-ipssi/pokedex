@@ -38,7 +38,7 @@ const STAT_LABELS = {
  * @param {number} id
  * @returns {string}
  */
-unction formatNumber(id) {
+function formatNumber(id) {
   return String(id).padStart(3, '0');
 }
 
@@ -61,7 +61,8 @@ unction formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  const french = names.find((entry) => entry.language === 'fr');
+  return french ? french.name : '';
 }
 
 /**
