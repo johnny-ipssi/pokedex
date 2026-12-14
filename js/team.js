@@ -149,9 +149,33 @@ function updateTeamButton(pokemon) {
  *   - c'est la seule fonction qui affiche l'équipe : après elle, tout l'écran dit la même chose que team.
  */
 function renderTeam() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « renderTeam ».
-  // TODO ★★★ Les emplacements de « Mon équipe » : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 3, section « Les emplacements ».
+  // 1. Les compteurs.
+  document.querySelector('#team-count').textContent = team.length;
+  document.querySelector('#team-count-badge').textContent = team.length;
+
+  // 2. La marque sur les cartes de la liste.
+  document.querySelectorAll('.card').forEach((card) => {
+    card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
+  });
+
+  // 3. Le bouton « Enregistrer l'équipe », inutile tant que l'équipe est vide.
+  document.querySelector('#team-form button').disabled = team.length === 0;
+
+  // ★★★ 4. Les 6 emplacements de « Mon équipe » : les membres, puis les places libres.
+  const members = team.map((id) => allPokemons.find((pokemon) => pokemon.id === id));
+  const slotsList = document.querySelector('#team-slots');
+  slotsList.replaceChildren();
+  for (let index = 0; index < TEAM_MAX; index += 1) {
+    if (index < members.length) {
+      slotsList.append(createSlot(members[index]));
+    } else {
+      slotsList.append(createEmptySlot());
+    }
+  }
+// Bonus ★★★ : le résumé de l'équipe.
+  renderSummary(members);
 }
+
 
 /**
  * ★★ setupTeam : branche les événements de l'équipe. main.js l'appelle une fois, au démarrage.
